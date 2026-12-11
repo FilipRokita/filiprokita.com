@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { projectIds } from './routes';
 
 test('the whole project row opens the project, not only its title', async ({
   page,
@@ -31,13 +32,7 @@ test('the project title fits on one line on a phone', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'phone', 'Phone only');
-  for (const id of [
-    'pr-test-agent',
-    'tapisode',
-    'evencost',
-    'forecheck',
-    'this-website',
-  ]) {
+  for (const id of projectIds) {
     await page.goto(`/projects/${id}/`);
     const lines = await page.locator('h1').evaluate((h1) => {
       const line = parseFloat(getComputedStyle(h1).lineHeight);

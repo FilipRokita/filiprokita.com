@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { projectIds } from './routes';
 
 const BLUEPRINT_BACKGROUND = 'rgb(10, 53, 119)';
 
@@ -602,7 +603,7 @@ test.describe('blueprint mode', () => {
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name === 'phone', 'A phone cannot hover');
-      for (const path of ['/projects/evencost/', '/nope/']) {
+      for (const path of [`/projects/${projectIds[0]}/`, '/nope/']) {
         await page.goto(path);
         await page.getByRole('button', { name: 'Blueprint' }).hover();
         await expect(page.locator('.bp-text--dimension').first()).toBeVisible();
