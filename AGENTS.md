@@ -150,18 +150,14 @@ that the app still works as a whole. Fix what is broken or write it down as a
 named limitation. The review is independent: run it with a subagent that did not
 write the code.
 
-## 9. Commits, branches and merging
+## 9. Commits and merging
 
 The author of every commit is the user who runs the agent. Never add the agent
 as author or co-author: no `Co-Authored-By` trailer and no "Generated with"
 line, in commits or in pull request descriptions.
 
-A commit title is one imperative sentence with no prefix. A branch is a short
-kebab-case topic name.
-
-Changes reach `main` through a pull request, merged with squash, so the pull
-request title is the commit title. Merge only when every CI check is green and
-the user has asked for it.
+Changes reach `main` through a squash-merged pull request. Merge only when CI
+is green and the user has asked.
 
 ## 10. Engineering standards
 
