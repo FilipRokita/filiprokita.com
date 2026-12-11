@@ -24,8 +24,8 @@ flowchart LR
 2. Add `src/content/projects/<name>.md` with the fields below. The text under the
    fields is the project's description.
 3. Run `npm run build`. A mistake in a field fails the build and names the file.
-4. Add its page, `/projects/<name>/`, to [`e2e/routes.ts`](../e2e/routes.ts) and to the
-   phone title check in `e2e/project-row.spec.ts`.
+
+The browser tests read the project files, so a new project is covered by them without a test change.
 
 On its page, a click on a screenshot opens it large. The X, Esc or a click outside closes it. With several screenshots it has previous and next buttons and works with the ← and → keys.
 On a phone there is no preview: the screenshot is already the full width of the page, and

@@ -36,7 +36,7 @@ focus are visible, and the nav matches the screen size.
 `npm run test:e2e` builds first and then runs the tests. To run them against an
 existing build, use `npx playwright test`.
 
-To cover a new route, add it to the `routes` list in `e2e/routes.ts`. Every route then gets the smoke, axe and
+Project pages are covered without a test change: `e2e/routes.ts` reads `src/content/projects/` and skips hidden projects. To cover any other new route, add it to the `routes` list there. Every route then gets the smoke, axe and
 Content Security Policy checks.
 
 `blueprint.spec.ts` covers blueprint mode: on and off with nothing left behind (on every kind of page), the labels, the code drawer, the inspector (mouse only), the drawing and its real numbers, the teaser, the palette entry, print, the phone version and axe in the mode.
