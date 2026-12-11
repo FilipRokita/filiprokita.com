@@ -10,6 +10,9 @@ screenshots:
   - src: ../../assets/projects/crash-contour/segment.webp
     alt: Crash Contour with one A4 segment selected, showing its event counts and a bar for every year
     caption: One segment, year by year
+  - src: ../../assets/projects/crash-contour/showcase.webp
+    alt: Crash Contour on a desktop with the road ranking, and a selected A4 segment with yearly counts on a phone
+    caption: Desktop and phone
 links:
   live: https://crashcontour.filrok.com
   github: https://github.com/FilipRokita/crash-contour
