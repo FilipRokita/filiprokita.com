@@ -25,6 +25,17 @@ describe('visibleProjects', () => {
     expect(shown.map((p) => p.id)).toEqual(['a', 'c']);
   });
 
+  it('throws when two shown projects share an order', () => {
+    expect(() => visibleProjects([project('a', 1), project('b', 1)])).toThrow(
+      /"a" and "b" share order 1/,
+    );
+  });
+
+  it('allows a hidden project to share an order', () => {
+    const shown = visibleProjects([project('a', 1), project('b', 1, true)]);
+    expect(shown.map((p) => p.id)).toEqual(['a']);
+  });
+
   it('does not change the list it is given', () => {
     const input = [project('b', 2), project('a', 1)];
     visibleProjects(input);

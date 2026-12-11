@@ -39,7 +39,7 @@ The schema is in [`src/schemas/project.ts`](../src/schemas/project.ts).
 | :--- | :--- | :--- |
 | `title` | yes | The project name |
 | `summary` | yes | One line, shown in the list and under the title |
-| `order` | yes | Position in the list, from 1 |
+| `order` | yes | Position in the list, from 1. Unique among the shown projects: the build fails when two share one |
 | `hidden` | no | `true` takes the project off the site and keeps the file. Default `false` |
 | `type` | yes | What it is: `Web Application`, `AI Agent`, `Data Application` or `Website`. Shown in the facts on the project page |
 | `screenshots` | yes | One or more, each with `src` (a path relative to the file, checked and optimized), `alt` (for screen readers) and `caption`. The first is the cover |
