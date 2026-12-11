@@ -9,6 +9,7 @@ test('the whole project row opens the project, not only its title', async ({
   await page.goto('/');
   const row = page.locator('article.project-row').nth(1);
   await row.scrollIntoViewIfNeeded();
+  const href = await row.getByRole('link').getAttribute('href');
   // The description is not a link by itself, but a click on it opens the project.
   // The overlay of the link sits on top of the text, so click at its position.
   const box = await row.locator('p').first().boundingBox();
@@ -17,7 +18,7 @@ test('the whole project row opens the project, not only its title', async ({
     (box?.x ?? 0) + (box?.width ?? 0) / 2,
     (box?.y ?? 0) + (box?.height ?? 0) / 2,
   );
-  await expect(page).toHaveURL(/\/projects\/pr-test-agent\/$/);
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
 test('each row exposes a single link to assistive technology', async ({

@@ -1,7 +1,7 @@
 ---
 title: Crash Contour
 summary: Road crashes and collisions in Poland, on an interactive map.
-order: 3
+order: 2
 type: Data Application
 screenshots:
   - src: ../../assets/projects/crash-contour/cover.webp

@@ -1,7 +1,7 @@
 ---
 title: PR Test Agent
 summary: An AI agent that writes and verifies unit tests for pull requests.
-order: 2
+order: 3
 type: AI Agent
 screenshots:
   - src: ../../assets/projects/pr-test-agent/cover.webp
