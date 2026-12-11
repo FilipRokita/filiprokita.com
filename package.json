@@ -45,6 +45,6 @@
   },
   "overrides": {
     "basic-ftp": "^6.2.6",
-    "minimatch": "^11.0.5"
+    "minimatch": "^11.0.12"
   }
 }
