@@ -1,7 +1,7 @@
 // Prints facts about public GitHub repositories as JSON, for the update-projects skill.
 // Read only: it calls the public GitHub API without a token and writes nothing.
 //
-//   node scripts/repo-facts.mjs FilipRokita/tapisode FilipRokita/evencost
+//   node scripts/repo-facts.mjs FilipRokita/tapisode FilipRokita/crash-contour
 //   node scripts/repo-facts.mjs --entries     # every repo linked from src/content/projects
 import { readdirSync, readFileSync } from 'node:fs';
 
