@@ -55,10 +55,10 @@
     display: none !important;
   }
 
-  /* A faint, static grain over the whole page. Not on phones: Safari takes the colors of its
-     top and bottom bars from full-width fixed elements, and this one tints them dark. */
-  A tiny inline SVG,
-  nothing to download. */ body::after {
+  /* A faint, static grain over the whole page. A tiny inline SVG, nothing to download. Not on
+     phones: Safari takes the colors of its top and bottom bars from full-width fixed elements,
+     and this one tints them dark. */
+  body::after {
     content: '';
     position: fixed;
     inset: 0;
