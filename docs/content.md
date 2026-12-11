@@ -24,8 +24,8 @@ flowchart LR
 2. Add `src/content/projects/<name>.md` with the fields below. The text under the
    fields is the project's description.
 3. Run `npm run build`. A mistake in a field fails the build and names the file.
-4. Add its page, `/projects/<name>/`, to [`e2e/routes.ts`](../e2e/routes.ts) and to the
-   phone title check in `e2e/project-row.spec.ts`.
+
+The browser tests read the project files, so a new project is covered by them without a test change.
 
 On its page, a click on a screenshot opens it large. The X, Esc or a click outside closes it. With several screenshots it has previous and next buttons and works with the ← and → keys.
 On a phone there is no preview: the screenshot is already the full width of the page, and
@@ -39,7 +39,7 @@ The schema is in [`src/schemas/project.ts`](../src/schemas/project.ts).
 | :--- | :--- | :--- |
 | `title` | yes | The project name |
 | `summary` | yes | One line, shown in the list and under the title |
-| `order` | yes | Position in the list, from 1 |
+| `order` | yes | Position in the list, from 1. Unique among the shown projects: the build fails when two share one |
 | `hidden` | no | `true` takes the project off the site and keeps the file. Default `false` |
 | `type` | yes | What it is: `Web Application`, `AI Agent`, `Data Application` or `Website`. Shown in the facts on the project page |
 | `screenshots` | yes | One or more, each with `src` (a path relative to the file, checked and optimized), `alt` (for screen readers) and `caption`. The first is the cover |
